@@ -1,4 +1,4 @@
-{
+﻿{
   "version": 1,
   "minor_version": 1,
   "key": "lovelace_resources",
@@ -11,7 +11,7 @@
       },
       {
         "id": "edb0642835ca424ab6b84b075eae6285",
-        "url": "/local/60s/card.js?v=1",
+        "url": "/local/60s/card.js?v=2",
         "type": "module"
       }
     ]

@@ -19,7 +19,8 @@ frontend:
   extra_module_url:
     - /local/3d/floor3d-card.js?v=5
     - /local/60s/card.js?v=1
-    - /local/tech/tech-home.js?v=7
+    - /local/tech/tech-home.js?v=8
+    - /local/tech/readability.js?v=3
 
 automation: !include automations.yaml
 script: !include scripts.yaml
@@ -126,6 +127,15 @@ command_line:
         - sections
       scan_interval: 21600
       command_timeout: 120
+  # 创维电视（ADB）开关实体，供「企业微信-设备开关通知」联动
+  - switch:
+      name: "创维电视"
+      unique_id: chuang_wei_dian_shi
+      command_on: "python /config/scripts/wake_tv.py wake"
+      command_off: "python /config/scripts/wake_tv.py sleep"
+      command_state: "python /config/scripts/wake_tv.py state"
+      value_template: "{{ value == 'AWAKE' }}"
+      command_timeout: 30
 rest:
   - resource: http://127.0.0.1:4399/v2/60s
     scan_interval: 900
@@ -156,3 +166,4 @@ rest:
         json_attributes_path: "$.data"
         json_attributes:
           - items
+

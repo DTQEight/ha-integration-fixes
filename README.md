@@ -10,6 +10,7 @@
 | [`patches/midea_ac_lan`](patches/midea_ac_lan) | 补丁 | 美的空调（Midea AC LAN）局域网发现地址被路由器改写成网关，导致添加设备失败 |
 | [`docs/midea-ed-extra-entities.md`](docs/midea-ed-extra-entities.md) | 配置说明 | 美的净水器（ED）实体恒为 0：属「额外实体」，必须在条目配置里勾选 sensor / switch |
 | [`docs/postmortem-2026-12-05-midea.md`](docs/postmortem-2026-12-05-midea.md) | 排查记录 | 美的设备集体离线 → DHCP 换 IP → ARP 补丁 → 净水器实体缺失的完整复盘与 7 条经验 |
+| [`docs/ui-readability.md`](docs/ui-readability.md) | 前端修复 | 深色主题下配置流程输入框「白底浅字」、卡片 8~10px 小字过暗：`readability.js` 运行时对比度兜底 + 字号色板调整 |
 | [`docs/bemfa-cloud-sync.md`](docs/bemfa-cloud-sync.md) | 配置说明 | HA 设备同步到巴法云（Bemfa Cloud），再由米家/小爱同学语音控制 |
 | [`dashboards/csg-dashboard.yaml`](dashboards/csg-dashboard.yaml) | 仪表盘 | 用电仪表盘，纯内置卡片，无前端依赖 |
 | [`custom_components/map_tiles`](custom_components/map_tiles) | 完整集成 | HA 2026.11 地图底图空白：服务端代理 OSM 瓦片超时，改为走本地 HTTP 代理 |

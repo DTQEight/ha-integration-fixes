@@ -71,7 +71,7 @@ h1 span { color: #22d3ee; }
 .meta { display: flex; align-items: center; gap: 22px; }
 .stat { display: flex; flex-direction: column; gap: 2px; }
 .stat b { font-family: var(--mono); font-size: 17px; line-height: 1; color: #e0f2fe; }
-.stat span { font-size: 9px; letter-spacing: .18em; color: var(--mut); }
+.stat span { font-size: 11px; letter-spacing: .18em; color: var(--mut); }
 .live {
   display: flex; align-items: center; gap: 7px;
   font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: #34d399;
@@ -101,7 +101,7 @@ nav::-webkit-scrollbar { display: none; }
   font-size: 13px; transition: .18s ease;
 }
 .tab ha-icon { --mdc-icon-size: 16px; }
-.tab .n { font-family: var(--mono); font-size: 10px; color: var(--mut); }
+.tab .n { font-family: var(--mono); font-size: 11px; color: var(--mut); }
 .tab:hover { color: #e0f2fe; border-color: rgba(120, 200, 255, .34); transform: translateY(-1px); }
 .tab.on {
   color: #041018; background: linear-gradient(135deg, var(--acc), #7dd3fc);
@@ -136,7 +136,7 @@ section-card:hover {
 .sc-head h3 { margin: 0; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; }
 .sc-head em {
   margin-left: auto; font-style: normal; font-family: var(--mono);
-  font-size: 10px; color: var(--mut); padding: 2px 7px;
+  font-size: 11px; color: var(--mut); padding: 2px 7px;
   border: 1px solid rgba(120, 200, 255, .16); border-radius: 999px;
 }
 ol { list-style: none; margin: 0; padding: 0; }
@@ -154,7 +154,7 @@ li .idx {
 li a, li .t { color: #d7e7f7; text-decoration: none; }
 li a:hover { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
 li .x {
-  font-family: var(--mono); font-size: 10px; color: var(--mut);
+  font-family: var(--mono); font-size: 11px; color: var(--mut);
   white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis;
 }
 li .qr { margin-top: 6px; }
@@ -177,14 +177,14 @@ li .qr img {
 }
 .tile:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--acc) 50%, transparent); }
 .tile .code {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--acc);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--acc);
 }
 .tile h3 { margin: 8px 0 10px; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .tile h3 ha-icon { --mdc-icon-size: 19px; color: var(--acc); }
 .tile .row { display: flex; gap: 14px; font-family: var(--mono); font-size: 10.5px; color: var(--mut); }
 .tile .row b { color: #cfe6f8; font-weight: 600; }
 .tile .go {
-  margin-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--acc);
+  margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--acc);
   opacity: .85;
 }
 .tile::after {
@@ -199,7 +199,7 @@ footer {
   position: relative; z-index: 1;
   margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line);
   display: flex; flex-wrap: wrap; gap: 8px 18px;
-  font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--mut);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--mut);
 }
 footer b { color: #8fd3f4; font-weight: 500; }
 @media (max-width: 640px) {
