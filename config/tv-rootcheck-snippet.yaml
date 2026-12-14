@@ -1,0 +1,46 @@
+# 电视 root 掉线检测 —— 使用说明
+#
+# 1. 把 config/scripts/tv_rootcheck.py 放到 HA 配置目录的 scripts/ 下（与 wake_tv.py 同目录）
+# 2. 把下面 binary_sensor 一段合并进 configuration.yaml
+# 3. 把 automation 一段合并进 automations.yaml（或在 UI 里照着建）
+# 4. 重启 HA，开发者工具里应出现 binary_sensor.tv_root
+#
+# 判定逻辑见脚本头部注释：adb 可达 + init.svc.rshd=running + 2323 返回 uid=0(root)
+# 三层全过才是 on，任一失败 5 分钟后报警。
+
+binary_sensor:
+  - platform: command_line
+    name: TV Root
+    unique_id: tv_root_alive
+    command: "python3 /config/scripts/tv_rootcheck.py --binary"
+    device_class: connectivity
+    payload_on: "1"
+    payload_off: "0"
+    scan_interval: 1800          # 30 分钟一次，够用且不打扰电视
+    command_timeout: 30
+
+automation:
+  - alias: "电视 root 掉了就通知"
+    id: tv_root_lost_alert
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.tv_root
+        to: "off"
+        for: "00:05:00"
+      - platform: state
+        entity_id: binary_sensor.tv_root
+        to: "unavailable"
+        for: "00:10:00"
+    action:
+      - service: persistent_notification.create
+        data:
+          title: "电视 root 异常"
+          message: >-
+            {{ now().strftime('%m-%d %H:%M') }} 检测失败。
+            常见原因：电视重启后 rshd 没起来、/system 被 OTA 覆盖、或电视掉线。
+            手动确认：adb shell "getprop init.svc.rshd"，
+            再 echo id | toybox nc 127.0.0.1 2323
+      # 想推到企业微信/微信，把下面注释打开并改成你实际的 notify 服务名
+      # - service: notify.wecom
+      #   data:
+      #     message: "电视 root 异常，请检查 init.svc.rshd"
