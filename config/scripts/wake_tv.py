@@ -15,7 +15,7 @@ from adb_shell.adb_device import AdbDeviceTcp
 from adb_shell.auth.keygen import keygen
 from adb_shell.auth.sign_pythonrsa import PythonRSASigner
 
-HOST = os.environ.get("TV_ADB_HOST", "192.168.31.123")
+HOST = os.environ.get("TV_ADB_HOST", "192.168.31.124")
 PORT = int(os.environ.get("TV_ADB_PORT", "5555"))
 KEY_PATH = os.environ.get("TV_ADB_KEY", "/config/.android/adbkey")
 
